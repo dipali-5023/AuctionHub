@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #4f46e5, #6d28d9, #9333ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.otp-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.glass-box {
+    padding: 30px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    color: #fff;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    position: absolute;
+    top: 14px; left: 12px;
+    color: #ddd;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 38px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+}
+
+.input-group input::placeholder {
+    color: #e9d9ff;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #6d28d9;
+}
+
+.btn:hover {
+    background: #efefff;
+}
+
+.btn.secondary {
+    background: rgba(255,255,255,0.4);
+    color: #fff;
+}
+
+.btn.secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.msg {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #fcbcba;
+}
+
+#timerText {
+    color: #e8e5ff;
+    margin-top: 5px;
+}

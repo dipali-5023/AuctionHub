@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuctionHub - Seller Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 15px;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .file-upload {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #f8fafc;
+    }
+
+    .file-upload:hover {
+      border-color: #667eea;
+      background: #f1f5f9;
+    }
+
+    .file-upload.dragover {
+      border-color: #667eea;
+      background: #e0e7ff;
+    }
+
+    .file-upload input[type="file"] {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .upload-hint {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .preview-container {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .preview-image {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #e5e7eb;
+    }
+
+    /* Multi-Image Upload Styles */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .image-preview-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #e5e7eb;
+      background: #f8fafc;
+      aspect-ratio: 1;
+    }
+
+    .image-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-preview-item .remove-img {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 2;
+    }
+
+    .image-preview-item .remove-img:hover {
+      background: #dc2626;
+      transform: scale(1.1);
+    }
+
+    .image-preview-item .primary-badge {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      background: #10b981;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .image-count {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .specs-container {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+
+    .spec-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .spec-item input {
+      flex: 1;
+    }
+
+    .btn-remove {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-remove:hover {
+      background: #dc2626;
+    }
+
+    .btn-add-spec {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .btn-add-spec:hover {
+      background: #059669;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 30px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.success {
+      background: #d1fae5;
+      border: 1px solid #10b981;
+      color: #065f46;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    .image-or-url {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .divider {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* User Profile Button */
+    .user-profile {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: white;
+      padding: 8px 16px 8px 8px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .user-profile:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 2px solid white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- User Profile Button -->
+  <div class="user-profile" id="userProfile" onclick="window.location.href='user.html'">
+    <div class="user-avatar" id="userAvatar">G</div>
+    <span id="headerUsername">Guest</span>
+  </div>
+
+  <div class="container">
+    <a href="buyer.html" class="back-link">← Back to Auctions</a>
+    
+    <h1>🏪 List Your Product</h1>
+    <p class="subtitle">Create a new auction listing</p>
+
+    <div id="alert" class="alert"></div>
+
+    <form id="productForm" enctype="multipart/form-data">
+      
+
+
+      <!-- Title -->
+      <div class="form-group">
+        <label>Product Title <span class="required">*</span></label>
+        <input type="text" id="title" name="title" placeholder="e.g., iPhone 14 Pro Max 256GB" required>
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label>Category <span class="required">*</span></label>
+        <select id="category" name="category" required>
+          <option value="">Select Category</option>
+          <option value="Furniture">Furniture</option>
+          <option value="Fashion & Accessories">Fashion & Accessories</option>
+          <option value="Electronics & Technology">Electronics & Technology</option>
+          <option value="Books & Education">Books & Education</option>
+          <option value="Home & Living">Home & Living</option>
+          <option value="Art & Collectibles">Art & Collectibles</option>
+          <option value="Automobile">Automobile</option>
+          <option value="Sports & Fitness">Sports & Fitness</option>
+          <option value="Toys & Hobbies">Toys & Hobbies</option>
+          <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+          <option value="Industrial & Tools">Industrial & Tools</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <!-- Brand & Condition -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Brand <span class="required">*</span></label>
+          <input type="text" id="brand" name="brand" placeholder="e.g., Apple, Nike, Sony" required list="brandList">
+          <datalist id="brandList">
+            <option value="Apple">
+            <option value="Samsung">
+            <option value="Nike">
+            <option value="Sony">
+            <option value="Dell">
+            <option value="Adidas">
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label>Product Condition <span class="required">*</span></label>
+          <select id="productCondition" name="product_condition" required>
+            <option value="New">Brand New</option>
+            <option value="Open Box">Open Box</option>
+            <option value="Refurbished">Refurbished</option>
+            <option value="Used">Used</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- MRP (for discount calculation) -->
+      <div class="form-group">
+        <label>MRP (Original Price) <span class="required">*</span></label>
+        <input type="number" id="mrp" name="mrp" placeholder="e.g., 129999" required min="1">
+        <small style="color: #666;">Used to calculate the discount percentage.</small>
+      </div>
+
+      <!-- Multi-Image Upload -->
+      <div class="form-group">
+        <label>Product Images <span class="required">*</span> <span style="font-weight: normal; color: #666;"u003e(Up to 5 images)</span></label>
+        <div class="file-upload" id="fileUpload">
+          <input type="file" id="imageFiles" name="images" accept="image/*" multiple>
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Click to upload or drag and drop</div>
+          <div class="upload-hint">PNG, JPG, GIF or WEBP (max. 5MB each, up to 5 images)</div>
+        </div>
+        
+        <div class="image-count" id="imageCount" style="display: none;">0 images selected</div>
+        
+        <div class="images-grid" id="imagesGrid"></div>
+
+        <div class="image-or-url">
+          <div class="divider">OR</div>
+        </div>
+
+        <input type="text" id="imageUrl" name="imageUrl" placeholder="Paste image URLs (comma-separated for multiple)">
+      </div>
+
+      <!-- Price Information -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Starting Bid (₹) <span class="required">*</span></label>
+          <input type="number" id="startBid" name="start_bid" placeholder="e.g., 10000" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label>Auction End Time <span class="required">*</span></label>
+          <input type="datetime-local" id="endTime" name="end_time" required>
+        </div>
+      </div>
+
+      <!-- Seller Information -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Seller Name <span class="required">*</span></label>
+          <input type="text" id="sellerName" name="seller_name" placeholder="Your store name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Seller Rating <span class="required">*</span></label>
+          <select id="sellerRating" name="seller_rating" required>
+            <option value="">Select Rating</option>
+            <option value="5.0">⭐⭐⭐⭐⭐ 5.0</option>
+            <option value="4.9">⭐⭐⭐⭐⭐ 4.9</option>
+            <option value="4.8">⭐⭐⭐⭐⭐ 4.8</option>
+            <option value="4.7">⭐⭐⭐⭐ 4.7</option>
+            <option value="4.6">⭐⭐⭐⭐ 4.6</option>
+            <option value="4.5">⭐⭐⭐⭐ 4.5</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label>Description <span class="required">*</span></label>
+        <textarea id="description" name="description" placeholder="Describe your product in detail..." required></textarea>
+      </div>
+
+      <!-- Specifications -->
+      <div class="form-group">
+        <label>Product Specifications</label>
+        <div class="specs-container">
+          <div id="specsContainer">
+            <div class="spec-item">
+              <input type="text" class="spec-input" placeholder="e.g., 6.7 inch display">
+              <button type="button" class="btn-remove" onclick="removeSpec(this)">Remove</button>
+            </div>
+          </div>
+          <button type="button" class="btn-add-spec" onclick="addSpec()">+ Add Specification</button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">🚀 List Product for Auction</button>
+    </form>
+  </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:5000/api';
+
+    // Multi-Image upload handling
+    const fileUpload = document.getElementById('fileUpload');
+    const fileInput = document.getElementById('imageFiles');
+    const imagesGrid = document.getElementById('imagesGrid');
+    const imageCountEl = document.getElementById('imageCount');
+    const imageUrl = document.getElementById('imageUrl');
+    
+    let selectedFiles = [];
+
+    fileUpload.addEventListener('click', () => fileInput.click());
+
+   fileUpload.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUpload.classList.add('dragover');
+    });
+
+    fileUpload.addEventListener('dragleave', () => {
+      fileUpload.classList.remove('dragover');
+    });
+
+    fileUpload.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUpload.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      handleFiles(files);
+    });
+
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    function handleFiles(files) {
+      // Convert FileList to Array and limit to 5 files
+      const filesArray = Array.from(files).slice(0, 5 - selectedFiles.length);
+      selectedFiles.push(...filesArray);
+      
+      // Limit to 5 images
+      selectedFiles = selectedFiles.slice(0, 5);
+      
+      renderImagePreviews();
+      imageUrl.value = ''; // Clear URL if files are selected
+    }
+
+    function renderImagePreviews() {
+      imagesGrid.innerHTML = '';
+      
+      if (selectedFiles.length === 0) {
+        imageCountEl.style.display = 'none';
+        return;
+      }
+      
+      imageCountEl.textContent = `${selectedFiles.length} image${selectedFiles.length > 1 ? 's' : ''} selected`;
+      imageCountEl.style.display = 'block';
+      
+      selectedFiles.forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const previewItem = document.createElement('div');
+          previewItem.className = 'image-preview-item';
+          previewItem.innerHTML = `
+            <img src="${e.target.result}" alt="Preview ${index + 1}">
+            ${index === 0 ? '<div class="primary-badge">Primary</div>' : ''}
+            <button type="button" class="remove-img" onclick="removeImage(${index})">×</button>
+          `;
+          imagesGrid.appendChild(previewItem);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.removeImage = function(index) {
+      selectedFiles.splice(index, 1);
+      renderImagePreviews();
+      
+      // Update file input (trick: create new FileList)
+      const dataTransfer = new DataTransfer();
+      selectedFiles.forEach(file => dataTransfer.items.add(file));
+      fileInput.files = dataTransfer.files;
+    };
+
+    // Clear files if URL is entered
+    imageUrl.addEventListener('input', () => {
+      if (imageUrl.value) {
+        selectedFiles = [];
+        fileInput.value = '';
+        renderImagePreviews();
+      }
+    });
+
+    // Specifications
+    function addSpec() {
+      const container = document.getElementById('specsContainer');
+      const specItem = document.createElement('div');
+      specItem.className = 'spec-item';
+      specItem.innerHTML = `
+        <input type="text" class="spec-input" placeholder="Add another specification">
+        <button type="button" class="btn-remove" onclick="removeSpec(this)">Remove</button>
+      `;
+      container.appendChild(specItem);
+    }
+
+    function removeSpec(button) {
+      const container = document.getElementById('specsContainer');
+      if (container.children.length > 1) {
+        button.parentElement.remove();
+      } else {
+        showAlert('At least one specification is required', 'error');
+      }
+    }
+
+    // Form submission
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Uploading...';
+
+      try {
+        const formData = new FormData();
+        
+        // Add form fields
+        // ID is auto-generated on server
+        formData.append('title', document.getElementById('title').value);
+        formData.append('category', document.getElementById('category').value);
+        formData.append('start_bid', document.getElementById('startBid').value);
+        formData.append('end_time', document.getElementById('endTime').value);
+        formData.append('seller_name', document.getElementById('sellerName').value);
+        formData.append('seller_rating', document.getElementById('sellerRating').value);
+        formData.append('description', document.getElementById('description').value);
+        
+        // New Fields
+        formData.append('brand', document.getElementById('brand').value);
+        formData.append('product_condition', document.getElementById('productCondition').value);
+        formData.append('mrp', document.getElementById('mrp').value);
+
+        // Add images (files)
+        if (selectedFiles.length > 0) {
+          selectedFiles.forEach(file => {
+            formData.append('images', file);
+          });
+        }
+        
+        // Add images (URLs)
+        if (imageUrl.value) {
+          const urls = imageUrl.value.split(',').map(url => url.trim()).filter(url => url !== '');
+          formData.append('imageUrls', JSON.stringify(urls));
+        }
+
+        if (selectedFiles.length === 0 && !imageUrl.value) {
+          throw new Error('Please provide at least one image (upload or URL)');
+        }
+
+        // Collect specifications
+        const specs = [];
+        document.querySelectorAll('.spec-input').forEach(input => {
+          if (input.value.trim()) {
+            specs.push(input.value.trim());
+          }
+        });
+        
+        if (specs.length === 0) {
+          throw new Error('Please add at least one specification');
+        }
+        
+        formData.append('specs', JSON.stringify(specs));
+
+        // Submit to backend
+        const response = await fetch(`${API_BASE_URL}/products`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Failed to create product');
+        }
+        
+        showAlert(`✅ Product "${document.getElementById('title').value}" listed successfully! Redirecting...`, 'success');
+        
+        // Reset form and redirect after 2 seconds
+        setTimeout(() => {
+          window.location.href = 'buyer.html';
+        }, 2000);
+
+      } catch (error) {
+        console.error('Error:', error);
+        showAlert('❌ ' + error.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🚀 List Product for Auction';
+      }
+    });
+
+    // Show alert
+    function showAlert(message, type) {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert ${type}`;
+      alert.style.display = 'block';
+      
+      setTimeout(() => {
+        alert.style.display = 'none';
+      }, 5000);
+    }
+
+    // Set minimum datetime to current time + 1 hour
+    document.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      now.setHours(now.getHours() + 1); // Minimum 1 hour from now
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('endTime').min = now.toISOString().slice(0, 16);
+    });
+
+    const role = localStorage.getItem("userRole");
+
+if (!role || (role !== "seller" && role !== "admin")) {
+  window.location.href = "role.html";
+}
+
+// Update user profile in header
+function updateUserProfile() {
+  try {
+    const rawUser = localStorage.getItem("auctionUser");
+    if (rawUser) {
+      const userObj = JSON.parse(rawUser);
+      const username = userObj.username || "Guest";
+      
+      document.getElementById("headerUsername").textContent = username;
+      document.getElementById("userAvatar").textContent = username.charAt(0).toUpperCase();
+    }
+  } catch (e) {
+    console.error("Error loading user profile:", e);
+  }
+}
+
+// Initialize user profile on page load
+document.addEventListener('DOMContentLoaded', updateUserProfile);
+
+  </script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="announcements.js"></script>
+</body>
+</html>

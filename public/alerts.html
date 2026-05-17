@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts - AuctionHub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      background-color: #3a3a3a;
+      color: white;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .top-nav-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-nav-left a, .top-nav-right a {
+      color: #60a5fa;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .top-nav-left a:hover, .top-nav-right a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Header */
+    .main-header {
+      background-color: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .logo {
+      font-size: 36px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .back-btn {
+      padding: 10px 25px;
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #0b5ed7;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .icon-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .icon-link:hover {
+      color: #7c3aed;
+    }
+
+    .icon-link svg {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+      padding: 6px 14px 6px 6px;
+      border-radius: 20px;
+      background: #f1f1f1;
+      transition: all 0.2s ease;
+    }
+
+    .user-profile:hover {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #333;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .user-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #333;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Header Section */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .page-title-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .page-title-section p {
+      color: #666;
+      font-size: 16px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border: 2px solid #7c3aed;
+      background: white;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7c3aed;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover {
+      background: #f3f0ff;
+    }
+
+    .filter-btn.active {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .clear-all-btn {
+      padding: 10px 25px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .clear-all-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Loading & Empty States */
+    .loading {
+      text-align: center;
+      padding: 60px;
+      font-size: 18px;
+      color: #666;
+    }
+
+    .no-alerts {
+      text-align: center;
+      padding: 80px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .no-alerts svg {
+      width: 80px;
+      height: 80px;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .no-alerts h2 {
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .no-alerts p {
+      color: #999;
+      font-size: 15px;
+    }
+
+    /* Alert Cards */
+    .alerts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .alert-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      cursor: pointer;
+      border-left: 5px solid transparent;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .alert-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transform: translateX(5px);
+    }
+
+    .alert-card.unread {
+      background: #f0f9ff;
+      border-left-color: #0ea5e9;
+    }
+
+    .alert-card.outbid {
+      border-left-color: #ef4444;
+    }
+
+    .alert-card.winning {
+      border-left-color: #10b981;
+    }
+
+    .alert-card.ended {
+      border-left-color: #6b7280;
+    }
+
+    .alert-card.won {
+      border-left-color: #f59e0b;
+    }
+
+    .alert-card.announcement {
+      border-left-color: #7c3aed;
+      background: #fdfaff;
+    }
+
+    .alert-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .alert-card.outbid .alert-icon {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .alert-card.winning .alert-icon {
+      background: #d1fae5;
+      color: #10b981;
+    }
+
+    .alert-card.ended .alert-icon {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .alert-card.won .alert-icon {
+      background: #fef3c7;
+      color: #f59e0b;
+    }
+
+    .alert-card.announcement .alert-icon {
+      background: #f3f0ff;
+      color: #7c3aed;
+    }
+
+    .alert-content {
+      flex: 1;
+    }
+
+    .alert-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .alert-message {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .alert-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .alert-time {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .alert-product {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #7c3aed;
+      font-weight: 500;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      border: 2px solid #7c3aed;
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7c3aed;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .delete-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fee;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4444;
+      transition: all 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #7c3aed;
+      margin-bottom: 8px;
+      transition: all 0.5s ease;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Animations */
+    @keyframes slideInAlert {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .alert-card.new-alert {
+      animation: slideInAlert 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      border-right: 4px solid #7c3aed;
+    }
+
+    .new-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #7c3aed;
+      color: white;
+      border-radius: 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-left: 10px;
+      animation: pulse-new 2s infinite;
+    }
+
+    @keyframes pulse-new {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .stat-number {
+      transition: all 0.5s ease;
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .filter-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .alert-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .alert-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <div class="top-nav">
+    <div class="top-nav-content">
+      <div class="top-nav-left" id="topUserSection">
+        Hi <strong id="topUsername"></strong>!
+      </div>
+      <div class="top-nav-right">
+        <a href="daily-deals.html">Daily Deals</a>
+        <a href="brand-outlet.html">Brand Outlet</a>
+        <a href="help-contact.html">Help & Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="main-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="buyer.html" class="logo">AuctionHub</a>
+        <a href="buyer.html" class="back-btn">← Back to Auctions</a>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="mybids.html" class="icon-link" style="position:relative;">
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/>
+          </svg>
+          <span>My Bids</span>
+          <span id="myBidsBadge" style="position:absolute;top:-6px;right:-10px;background:red;color:white;font-size:11px;font-weight:bold;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;">0</span>
+        </a>
+
+        <a href="#watchlist" class="icon-link">
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Watchlist</span>
+        </a>
+
+        <div class="user-profile" id="userProfile" onclick="window.location.href='user.html'">
+          <div class="user-avatar" id="userAvatar">G</div>
+          <span id="headerUsername">Guest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number" id="totalAlerts">0</div>
+        <div class="stat-label">Total Alerts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="unreadAlerts">0</div>
+        <div class="stat-label">Unread</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="activeAuctions">0</div>
+        <div class="stat-label">Active Auctions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="wonAuctions">0</div>
+        <div class="stat-label">Won Auctions</div>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title-section">
+        <h1>🔔 Notifications & Alerts</h1>
+        <p>Stay updated on all your auction activities</p>
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="outbid">Outbid</button>
+        <button class="filter-btn" data-filter="winning">Winning</button>
+        <button class="filter-btn" data-filter="won">Won</button>
+        <button class="filter-btn" data-filter="ended">Ended</button>
+        <button class="clear-all-btn" onclick="clearAllAlerts()">Clear All</button>
+      </div>
+    </div>
+
+    <div id="loadingIndicator" class="loading" style="display: none;">Checking for updates...</div>
+    
+    <div id="noAlertsMessage" class="no-alerts" style="display: none;">
+      <svg fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+      </svg>
+      <h2>No Alerts Yet</h2>
+      <p>You'll see notifications here when there are updates on your bids</p>
+    </div>
+
+    <div class="alerts-container" id="alertsContainer"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="theme.js"></script>
+  <script src="announcements.js"></script>
+
+  <script>
+    // Use a unique name to avoid conflict with announcements.js
+    const pageSocket = io("http://localhost:5000");
+    const API_BASE_URL = "http://localhost:5000/api";
+    
+    // Global State
+    let ALERTS = [];
+    let currentFilter = 'all';
+    let lastUpdateHash = '';
+    let currentUser = "Guest";
+    let currentUserObj = null;
+
+    /* ================================
+       USER SESSION
+    ================================= */
+    function initUser() {
+        try {
+            const rawUser = localStorage.getItem("auctionUser");
+            if (rawUser && rawUser !== "undefined") {
+                currentUserObj = JSON.parse(rawUser);
+                currentUser = currentUserObj.username || currentUserObj.user_name || currentUserObj.fullName || currentUserObj.name || "Guest";
+            } else {
+                // Try alternate key just in case
+                const altUser = localStorage.getItem("user");
+                if (altUser && altUser !== "undefined") {
+                    currentUserObj = JSON.parse(altUser);
+                    currentUser = currentUserObj.username || currentUserObj.user_name || "Guest";
+                }
+            }
+        } catch (e) {
+            console.error("User parsing failed:", e);
+        }
+
+        if (!currentUser || currentUser === "Guest" || currentUser === "undefined") {
+            currentUser = "Guest";
+        }
+
+        console.log("Verified user:", currentUser);
+        updateUIUser();
+    }
+
+    function updateUIUser() {
+        const topName = document.getElementById("topUsername");
+        const headerName = document.getElementById("headerUsername");
+        const avatarEl = document.getElementById("userAvatar");
+        
+        if (topName) topName.textContent = currentUser;
+        if (headerName) headerName.textContent = currentUser;
+        if (avatarEl) {
+            avatarEl.textContent = currentUser !== "Guest" ? currentUser.charAt(0).toUpperCase() : "G";
+        }
+        updateBadgeCounts();
+    }
+
+    function updateBadgeCounts() {
+        const bidProducts = JSON.parse(localStorage.getItem("myBidProducts") || "[]");
+        const bidsBadge = document.getElementById("myBidsBadge");
+        if (bidsBadge) bidsBadge.textContent = bidProducts.length;
+    }
+
+    /* ================================
+       REAL-TIME LISTENERS
+    ================================= */
+    pageSocket.on("bidPlaced", async (data) => {
+      console.log("Real-time bid:", data);
+      // Refresh to get latest 'Outbid' or 'Winning' status
+      loadAlerts(true);
+    });
+
+    pageSocket.on("newAnnouncement", (data) => {
+      console.log("Real-time announcement:", data);
+      loadAlerts(true); 
+    });
+
+    pageSocket.on("timeExtended", () => loadAlerts(true));
+    pageSocket.on("auctionRestarted", () => loadAlerts(true));
+
+    /* ================================
+       LOAD ALERTS
+    ================================= */
+    async function loadAlerts(isSilent = false) {
+      try {
+        const loader = document.getElementById("loadingIndicator");
+        const noAlertsMsg = document.getElementById("noAlertsMessage");
+        
+        if (!isSilent && loader) loader.style.display = "block";
+        if (noAlertsMsg) noAlertsMsg.style.display = "none";
+
+        const [announceRes, bidRes] = await Promise.all([
+          fetch(`${API_BASE_URL}/admin/announcements/recent`).catch(() => ({ json: () => [] })),
+          fetch(`${API_BASE_URL}/my-bids/${currentUser}`).catch(() => ({ json: () => [] }))
+        ]);
+
+        const announcements = await announceRes.json();
+        const bids = await bidRes.json();
+
+        console.log(`Updates: ${announcements.length} announcements, ${bids.length} bids`);
+
+        // 1. Process Bids
+        const bidAlerts = Array.isArray(bids) ? bids.map(bid => {
+          const now = new Date();
+          const end = new Date(String(bid.end_time).replace(" ", "T"));
+          const isEnded = end < now;
+          let type = '', message = '', icon = '';
+
+          if (isEnded) {
+            if (bid.winner === currentUser) {
+              type = 'won'; message = `🏆 You won "${bid.title}"!`; icon = '🏆';
+            } else {
+              type = 'ended'; message = `⏰ Auction ended: "${bid.title}"`; icon = '⏰';
+            }
+          } else {
+            if (bid.id && bid.my_highest_bid >= bid.current_bid) {
+              type = 'winning'; message = `✅ Winning "${bid.title}" @ ₹${bid.my_highest_bid}`; icon = '✅';
+            } else {
+              type = 'outbid'; message = `⚠️ OUTBID on "${bid.title}"!`; icon = '⚠️';
+            }
+          }
+
+          return {
+            id: 'bid-' + bid.id, type, icon,
+            title: type.toUpperCase(),
+            message, productTitle: bid.title,
+            time: bid.end_time || new Date().toISOString(),
+            productId: bid.id, unread: type === 'outbid' || type === 'won'
+          };
+        }) : [];
+
+        // 2. Process Announcements
+        const announceAlerts = Array.isArray(announcements) ? announcements
+          .filter(a => a.target_role === 'all' || a.target_role === 'buyer')
+          .map(a => ({
+            id: 'ann-' + a.id, type: 'announcement', icon: '📢',
+            title: 'ADMIN NOTICE', message: a.message,
+            productTitle: 'System', time: a.created_at || new Date().toISOString(),
+            productId: null, unread: true
+          })) : [];
+
+        // 3. Performance Summary
+        const performanceAlerts = [];
+        if (bids && bids.length > 0) {
+            const wonCount = bids.filter(b => b.winner === currentUser && (new Date(b.end_time) < new Date())).length;
+            const winRate = ((wonCount / bids.length) * 100).toFixed(0);
+            performanceAlerts.push({
+                id: 'perf-summary', type: 'announcement', icon: '📊',
+                title: 'PERFORMANCE SUMMARY',
+                message: `Win Rate: ${winRate}% | Bids: ${bids.length} | Wins: ${wonCount}`,
+                productTitle: 'Stats', time: new Date().toISOString(),
+                productId: null, unread: false
+            });
+        }
+
+        const combined = [...performanceAlerts, ...bidAlerts, ...announceAlerts];
+        
+        // Blank state guard
+        if (combined.length === 0 && currentUser !== "Guest") {
+            combined.push({
+                id: 'welcome', type: 'announcement', icon: '👋',
+                title: 'READY TO BID?',
+                message: 'No activity yet. Start bidding to see your performance here in real-time!',
+                productTitle: 'Guide', time: new Date().toISOString(), unread: false
+            });
+        }
+
+        // Change tracking
+        const currentHash = JSON.stringify(combined.map(a => a.id + a.message));
+        if (currentHash === lastUpdateHash && !isSilent) {
+             if (loader) loader.style.display = "none";
+             return;
+        }
+        
+        const oldIds = ALERTS.map(a => a.id);
+        const reallyNewIds = combined.filter(a => !oldIds.includes(a.id)).map(a => a.id);
+        
+        ALERTS = combined;
+        lastUpdateHash = currentHash;
+
+        ALERTS.sort((a,b) => {
+           if (a.id === 'perf-summary') return -1;
+           if (b.id === 'perf-summary') return 1;
+           return new Date(b.time) - new Date(a.time);
+        });
+
+        updateStats(
+          ALERTS.length,
+          ALERTS.filter(a => a.unread).length,
+          ALERTS.filter(a => a.type === 'winning' || a.type === 'outbid').length,
+          ALERTS.filter(a => a.type === 'won').length
+        );
+
+        renderAlerts(reallyNewIds);
+      } catch (err) {
+        console.error("Load Alerts Failure:", err);
+      } finally {
+        if (loader) loader.style.display = "none";
+      }
+    }
+
+    function updateStats(total, unread, active, won) {
+        const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setVal("totalAlerts", total); setVal("unreadAlerts", unread);
+        setVal("activeAuctions", active); setVal("wonAuctions", won);
+    }
+
+    function renderAlerts(newIds = []) {
+      const container = document.getElementById("alertsContainer");
+      if (!container) return;
+
+      const filtered = currentFilter === 'all' ? ALERTS : ALERTS.filter(a => a.type === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        const noMsg = document.getElementById("noAlertsMessage");
+        if (noMsg) noMsg.style.display = "block";
+        return;
+      }
+
+      const noMsg = document.getElementById("noAlertsMessage");
+      if (noMsg) noMsg.style.display = "none";
+      container.innerHTML = "";
+
+      filtered.forEach(alert => {
+        const card = document.createElement("div");
+        const isNew = newIds.includes(alert.id);
+        card.className = `alert-card ${alert.type} ${alert.unread ? 'unread' : ''} ${isNew ? 'new-alert' : ''}`;
+        
+        card.innerHTML = `
+          <div class="alert-icon">${alert.icon}</div>
+          <div class="alert-content">
+            <div class="alert-title">${alert.title} ${isNew ? '<span class="new-badge">NEW</span>' : ''}</div>
+            <div class="alert-message">${alert.message}</div>
+            <div class="alert-meta">
+              <span class="alert-time">🕒 ${getTimeAgo(alert.time)}</span>
+              <span class="alert-product">📦 ${alert.productTitle}</span>
+            </div>
+          </div>
+          <div class="alert-actions">
+            ${alert.productId ? `<button class="action-btn" onclick="viewProduct('${alert.productId}')">View</button>` : ''}
+            <button class="delete-btn" title="Dismiss" onclick="deleteAlert('${alert.id}')">✕</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function getTimeAgo(ts) {
+      if (!ts) return "Just now";
+      try {
+          const date = new Date(String(ts).replace(" ", "T"));
+          if (isNaN(date.getTime())) return "Recently";
+          const diff = Math.floor((new Date() - date) / 1000);
+          if (diff < 60) return "Just now";
+          if (diff < 3600) return Math.floor(diff/60) + "m ago";
+          if (diff < 86400) return Math.floor(diff/3600) + "h ago";
+          return date.toLocaleDateString();
+      } catch(e) { return "Recently"; }
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderAlerts();
+      });
+    });
+
+    function viewProduct(id) { window.location.href = `buyer.html#${id}`; }
+
+    function deleteAlert(id) {
+      ALERTS = ALERTS.filter(a => a.id !== id);
+      renderAlerts();
+      updateStats(ALERTS.length, ALERTS.filter(a=>a.unread).length, 0, 0); 
+    }
+
+    function clearAllAlerts() {
+      if (confirm('Clear all?')) { ALERTS = []; renderAlerts(); updateStats(0,0,0,0); }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initUser();
+      loadAlerts();
+    });
+
+    setInterval(() => loadAlerts(true), 15000);
+  </script>
+
+</body>
+</html>

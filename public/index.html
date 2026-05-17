@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AuctionHub - Login / Signup</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+
+</head>
+
+<body>
+
+<!-- GLOBAL ALERT BOX -->
+<div id="alertBox"></div>
+
+<div class="auth-container">
+    <div class="glass-card">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+            <button id="signupTab" onclick="showSignup()">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginFormElement" class="form active" autocomplete="off">
+            <h2>Welcome Back</h2>
+
+            <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="loginUsername" placeholder="Username" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required />
+                <i class="fa fa-eye toggle-password" id="toggleLoginPassword"></i>
+            </div>
+
+            <p id="loginError" class="error"></p>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signupFormElement" class="form" autocomplete="off">
+            <h2>Create Account</h2>
+
+            <div class="input-group">
+                <i class="fa fa-id-card"></i>
+                <input type="text" id="signupFullName" placeholder="Full Name *" autocomplete="off" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="signupName" placeholder="Username *" autocomplete="off" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-envelope"></i>
+                <input type="email" id="signupEmail" placeholder="Email *" autocomplete="off" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-phone"></i>
+                <input type="text" id="signupPhone" placeholder="Phone *" required />
+            </div>
+
+            <!-- SIGNUP PASSWORD -->
+            <div class="input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" id="signupPassword" placeholder="Password *" autocomplete="off" required />
+                <i class="fa fa-eye toggle-password" id="toggleSignupPassword"></i>
+            </div>
+
+            <!-- Password Strength Meter -->
+            <div class="password-strength">
+                <div id="strengthBar"></div>
+                <p id="strengthText"></p>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password *" autocomplete="off" required />
+                <i class="fa fa-eye toggle-password" id="toggleConfirmPassword"></i>
+            </div>
+
+            <p id="signupError" class="error"></p>
+            <p id="signupSuccess" class="success"></p>
+
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

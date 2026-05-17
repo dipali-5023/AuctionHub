@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - AuctionHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 50% 50%, #1e293b 0%, #080c14 100%);
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+    transition: all 0.4s ease;
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 50%, #f5f7fa 100%);
+    color: #1a1a1a;
+}
+
+    /* Top Navigation */
+    .top-nav {
+        background-color: #2a2a2a;
+        color: white;
+        padding: 8px 0;
+        font-size: 13px;
+        position: relative;
+        z-index: 1001;
+    }
+
+    body.light-mode .top-nav {
+        background-color: #3a3a3a;
+    }
+
+    .top-nav-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .top-nav-right a {
+        color: #e5e7eb;
+        text-decoration: none;
+        margin-left: 20px;
+        transition: color 0.2s;
+    }
+
+    .top-nav-right a:hover {
+        color: #60a5fa;
+    }
+
+    /* Header */
+.header {
+    background: linear-gradient(135deg, #7c3aed, #c026d3, #f97316);
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-50%) translateX(-4px);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: all 0.4s ease;
+    animation: fadeIn 0.6s ease;
+}
+
+body.light-mode .glass-card {
+    background: rgba(255,255,255,0.9);
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    color: #1a1a1a;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 48px rgba(124, 58, 237, 0.3);
+    border-color: rgba(124, 58, 237, 0.6);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.avatar-container {
+    position: relative;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.4);
+    border: 4px solid rgba(255,255,255,0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.online-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    background: #10b981;
+    border-radius: 50%;
+    border: 3px solid #0a0a0a;
+    animation: blink 2s infinite;
+}
+
+body.light-mode .online-badge {
+    border-color: #f5f7fa;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.profile-info h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.light-mode .profile-info h2 {
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.profile-info p {
+    font-size: 16px;
+    opacity: 0.8;
+    margin: 4px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(192, 38, 211, 0.2));
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.stat-box:hover::before {
+    left: 100%;
+}
+
+.stat-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(124, 58, 237, 0.4);
+}
+
+.stat-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #ffd814, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    border-radius: 4px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.chart-container {
+    background: rgba(255,255,255,0.03);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+body.light-mode .chart-container {
+    background: rgba(255,255,255,0.5);
+}
+
+.activity-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    padding: 20px;
+    margin-bottom: 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border-left: 4px solid #7c3aed;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .activity-item {
+    background: rgba(0,0,0,0.03);
+}
+
+.activity-item:hover {
+    background: rgba(124, 58, 237, 0.1);
+    transform: translateX(8px);
+}
+
+.activity-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.activity-product {
+    color: #ffd814;
+    font-weight: 700;
+}
+
+.activity-amount {
+    color: #10b981;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.activity-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.status-won {
+    background: #10b981;
+    color: white;
+}
+
+.status-outbid {
+    background: #f97316;
+    color: white;
+}
+
+.status-active {
+    background: #3b82f6;
+    color: white;
+}
+
+.activity-time {
+    font-size: 13px;
+    opacity: 0.6;
+    margin-top: 8px;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5);
+}
+
+.action-btn.secondary {
+    background: linear-gradient(135deg, #f97316, #ffd814);
+}
+
+.action-btn.danger {
+    background: linear-gradient(135deg, #dc2626, #f97316);
+}
+
+.mode-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    border: none;
+    cursor: pointer;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.mode-toggle:hover {
+    transform: scale(1.1) rotate(180deg);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    opacity: 0.6;
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid rgba(124, 58, 237, 0.1);
+    border-left-color: #7c3aed;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.activity-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.activity-list::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+}
+
+.activity-list::-webkit-scrollbar-thumb {
+    background: rgba(124, 58, 237, 0.5);
+    border-radius: 4px;
+}
+
+.activity-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 58, 237, 0.7);
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.wishlist-item {
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+body.light-mode .wishlist-item {
+    background: rgba(255,255,255,0.5);
+}
+
+.wishlist-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+}
+
+.wishlist-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.wishlist-info {
+    padding: 15px;
+}
+
+.wishlist-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.wishlist-price {
+    color: #ffd814;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .back-btn {
+        position: static;
+        transform: none;
+        margin-bottom: 10px;
+    }
+
+    .header {
+        padding-top: 60px;
+    }
+}
+/* Edit Profile Modal */
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.edit-modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.edit-modal {
+    background: #1a0a2e; /* Deep purple background */
+    width: 90%;
+    max-width: 1000px;
+    height: 80vh;
+    border-radius: 24px;
+    border: 2px solid rgba(124, 58, 237, 0.4);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.edit-modal-overlay.active .edit-modal {
+    transform: scale(1);
+}
+
+body.light-mode .edit-modal {
+    background: #ffffff;
+    border-color: rgba(124, 58, 237, 0.2);
+    color: #1a1a1a;
+}
+
+.modal-sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.03);
+    border-right: 1px solid rgba(124, 58, 237, 0.2);
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.light-mode .modal-sidebar {
+    background: #f8fafc;
+}
+
+.tab-btn {
+    padding: 14px 20px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .tab-btn {
+    color: #64748b;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.tab-btn:hover:not(.active) {
+    background: rgba(124, 58, 237, 0.1);
+    color: white;
+}
+
+body.light-mode .tab-btn:hover:not(.active) {
+    background: rgba(124, 58, 237, 0.05);
+    color: #1e293b;
+}
+
+.modal-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 25px 40px;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-close-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .modal-close-btn {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.modal-close-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-content-area {
+    padding: 40px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+    animation: slideIn 0.4s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.edit-form-group {
+    margin-bottom: 25px;
+}
+
+.edit-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 8px;
+    margin-left: 4px;
+}
+
+body.light-mode .edit-label {
+    color: #64748b;
+}
+
+.edit-input, .edit-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+body.light-mode .edit-input, body.light-mode .edit-textarea {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+.edit-input:focus, .edit-textarea:focus {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.05);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.modal-footer {
+    padding: 25px 40px;
+    border-top: 1px solid rgba(124, 58, 237, 0.2);
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+body.light-mode .modal-footer {
+    background: #f8fafc;
+}
+
+.save-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.5);
+}
+
+.cancel-btn {
+    padding: 12px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .cancel-btn {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.payment-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.payment-method-card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.payment-method-card:hover {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.payment-method-card i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .edit-modal {
+        flex-direction: column;
+        height: 95vh;
+    }
+    .modal-sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 15px;
+    }
+    .tab-btn {
+        white-space: nowrap;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Top Nav -->
+<div class="top-nav">
+    <div class="top-nav-content">
+        <div class="top-nav-left" id="topUserSection">
+            Hi, <span id="topUsername">Guest</span>
+        </div>
+        <div class="top-nav-right">
+            <a href="daily-deals.html">Daily Deals</a>
+            <a href="brand-outlet.html">Brand Outlet</a>
+            <a href="help-contact.html">Help & Contact</a>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+    <button class="back-btn" onclick="window.location.href='buyer.html'">← Back to Auctions</button>
+    <span style="position: relative; z-index: 10;">My Dashboard</span>
+</div>
+
+<div class="container">
+    <!-- Profile Section -->
+    <div class="glass-card">
+        <div class="profile-header">
+            <div class="avatar-container">
+                <div class="avatar" id="avatar">?</div>
+                <div class="online-badge" id="onlineBadge" style="display: none;"></div>
+            </div>
+            <div class="profile-info">
+                <h2 id="fullName">Loading...</h2>
+                <p>@<span id="username"></span></p>
+                <p>📧 <span id="email"></span></p>
+                <p>📅 Member since <span id="joinedDate"></span></p>
+                <p id="lastActive"></p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Total Bids</div>
+                <div class="stat-number" id="statBids">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Active Bids</div>
+                <div class="stat-number" id="statActive">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Auctions Won</div>
+                <div class="stat-number" id="statWins">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Win Rate</div>
+                <div class="stat-number" id="statWinRate">0%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Total Spent</div>
+                <div class="stat-number" id="statSpent">₹0</div>
+            </div>
+            <div class="stat-box" style="cursor: default;">
+                <div class="stat-label">Watchlist Items</div>
+                <div class="stat-number" id="statWatchlist">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="glass-card">
+        <div class="section-title">📊 Bidding Analytics</div>
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px; opacity: 0.8;">Bid Activity Over Time</h3>
+                <canvas id="bidsChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 20px;">Category Breakdown</h3>
+                <div style="max-width: 300px; margin: 0 auto;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div id="categoryText" style="margin-top: 20px;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win/Loss Analysis Section -->
+    <div class="glass-card">
+        <div class="section-title">🏆 Win/Loss Analysis</div>
+        <div class="chart-container">
+            <div style="max-width: 400px; margin: 0 auto;">
+                <canvas id="winLossChart"></canvas>
+            </div>
+            <div id="winLossText" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 400px; margin-left: auto; margin-right: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="glass-card">
+        <div class="section-title">🕒 Recent Bidding Activity</div>
+        <div class="activity-list" id="activityList">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p style="margin-top: 20px;">Loading your activity...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist -->
+    <div class="glass-card">
+        <div class="section-title">❤️ My Watchlist</div>
+        <div class="wishlist-grid" id="wishlistGrid">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions Section -->
+    <div class="glass-card">
+        <div class="section-title">⚙️ Quick Actions</div>
+        <div class="actions-grid">
+            <button class="action-btn" onclick="window.location.href='buyer.html'">🛍️ Browse Auctions</button>
+            <button class="action-btn" onclick="window.location.href='mybids.html'">📋 View All Bids</button>
+            <button class="action-btn secondary" onclick="window.location.href='wishlist.html'">❤️ My Wishlist</button>
+            <button class="action-btn secondary" onclick="window.location.href='seller.html'">💼 Sell Item</button>
+            <button class="action-btn" onclick="editProfile()">✏️ Edit Profile</button>
+            <button class="action-btn danger" onclick="logout()">🚪 Logout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="edit-modal-overlay" id="editProfileModal">
+    <div class="edit-modal">
+        <div class="modal-sidebar">
+            <button class="tab-btn active" onclick="switchProfileTab('personal')">
+                <i class="fa-solid fa-user"></i> Personal Info
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('contact')">
+                <i class="fa-solid fa-address-book"></i> Contact & Address
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('security')">
+                <i class="fa-solid fa-shield-halved"></i> Security
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('payment')">
+                <i class="fa-solid fa-credit-card"></i> Payments
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('preferences')">
+                <i class="fa-solid fa-gear"></i> Preferences
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('seller')">
+                <i class="fa-solid fa-store"></i> Seller Settings
+            </button>
+            <button class="tab-btn" onclick="switchProfileTab('account')">
+                <i class="fa-solid fa-user-gear"></i> Account Control
+            </button>
+        </div>
+
+        <div class="modal-main">
+            <div class="modal-header">
+                <div class="modal-title" id="modalActiveTitle">Personal Information</div>
+                <button class="modal-close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+
+            <div class="modal-content-area">
+                <!-- Section 1: Personal Info -->
+                <div id="personalTab" class="tab-content active">
+                    <div class="edit-form-group">
+                        <label class="edit-label">Full Name</label>
+                        <input type="text" id="editFullName" class="edit-input" placeholder="Your display name">
+                    </div>
+                    <div class="edit-form-group">
+                        <label class="edit-label">Username</label>
+                        <input type="text" id="editUsername" class="edit-input" readonly style="opacity: 0.6; cursor: not-allowed;">
+                        <small style="opacity: 0.5;">Username cannot be changed</small>
+                    </div>
+                    <div class="edit-form-group">
+                        <label class="edit-label">Bio / Headline</label>
+                        <textarea id="editBio" class="edit-textarea" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 2: Contact & Address -->
+                <div id="contactTab" class="tab-content">
+                    <div class="form-grid">
+                        <div class="edit-form-group">
+                            <label class="edit-label">Email Address</label>
+                            <input type="email" id="editEmail" class="edit-input" placeholder="email@example.com">
+                        </div>
+                        <div class="edit-form-group">
+                            <label class="edit-label">Phone Number</label>
+                            <input type="tel" id="editPhone" class="edit-input" placeholder="+91 00000 00000">
+                        </div>
+                    </div>
+                    <div class="edit-form-group">
+                        <label class="edit-label">Street Address</label>
+                        <input type="text" id="editAddress" class="edit-input" placeholder="House/Flat No, Apartment, Street">
+                    </div>
+                    <div class="form-grid">
+                        <div class="edit-form-group">
+                            <label class="edit-label">City</label>
+                            <input type="text" id="editCity" class="edit-input" placeholder="City">
+                        </div>
+                        <div class="edit-form-group">
+                            <label class="edit-label">State</label>
+                            <input type="text" id="editState" class="edit-input" placeholder="State">
+                        </div>
+                    </div>
+                    <div class="edit-form-group">
+                        <label class="edit-label">ZIP Code</label>
+                        <input type="text" id="editZip" class="edit-input" placeholder="6-digit code">
+                    </div>
+                </div>
+
+                <!-- Section 3: Security -->
+                <div id="securityTab" class="tab-content">
+                    <p style="margin-bottom: 20px; opacity: 0.7;">Update your password.</p>
+                    <div class="edit-form-group">
+                        <label class="edit-label">Current Password</label>
+                        <input type="password" id="currentPass" class="edit-input" placeholder="••••••••">
+                    </div>
+                    <div class="form-grid">
+                        <div class="edit-form-group">
+                            <label class="edit-label">New Password</label>
+                            <input type="password" id="newPass" class="edit-input" placeholder="••••••••">
+                        </div>
+                        <div class="edit-form-group">
+                            <label class="edit-label">Confirm New Password</label>
+                            <input type="password" id="confirmNewPass" class="edit-input" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button class="action-btn" style="width: auto;" onclick="updatePassword()">Update Password</button>
+                </div>
+
+                <!-- Section 4: Payment Methods -->
+                <div id="paymentTab" class="tab-content">
+                    <h3 style="margin-bottom: 10px;">Payment Gateway</h3>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">Manage your linked payment accounts.</p>
+                    <div class="payment-icon-grid">
+                        <div class="payment-method-card" onclick="showNotification('Redirecting to Stripe...', 'info')">
+                            <i class="fa-brands fa-stripe" style="color: #635bff;"></i>
+                            <span>Stripe</span>
+                        </div>
+                        <div class="payment-method-card" onclick="showNotification('Redirecting to PayPal...', 'info')">
+                            <i class="fa-brands fa-paypal" style="color: #003087;"></i>
+                            <span>PayPal</span>
+                        </div>
+                        <div class="payment-method-card" onclick="showNotification('Razorpay coming soon!', 'warning')">
+                            <i class="fa-solid fa-money-check-dollar" style="color: #2b78f4;"></i>
+                            <span>Razorpay</span>
+                        </div>
+                        <div class="payment-method-card" onclick="showNotification('Manage credit cards...', 'info')">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Cards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Preferences -->
+                <div id="preferencesTab" class="tab-content">
+                    <div class="edit-form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <label class="edit-label" style="font-size: 16px; margin: 0;">Email Notifications</label>
+                            <p style="opacity: 0.6; font-size: 12px;">Bidding updates & news</p>
+                        </div>
+                        <input type="checkbox" id="emailNotif" checked style="width: 20px; height: 20px; accent-color: #7c3aed;">
+                    </div>
+                    <div class="edit-form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <label class="edit-label" style="font-size: 16px; margin: 0;">🎨 Dark Mode</label>
+                            <p style="opacity: 0.6; font-size: 12px;">Switch between light and dark theme</p>
+                        </div>
+                        <input type="checkbox" id="darkModeToggle" style="width: 20px; height: 20px; accent-color: #7c3aed;">
+                    </div>
+                    <div class="edit-form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <label class="edit-label" style="font-size: 16px; margin: 0;">Marketing Emails</label>
+                            <p style="opacity: 0.6; font-size: 12px;">Special offers and promotions</p>
+                        </div>
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: #7c3aed;">
+                    </div>
+                </div>
+
+                <!-- Section 6: Seller Settings -->
+                <div id="sellerTab" class="tab-content">
+                    <div class="edit-form-group">
+                        <label class="edit-label">Public Store Name</label>
+                        <input type="text" id="sellerStoreName" class="edit-input" placeholder="Your Store">
+                    </div>
+                    <div class="edit-form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="showRating" style="width: 20px; height: 20px;">
+                        <label class="edit-label" style="margin: 0;">Public Rating</label>
+                    </div>
+                </div>
+
+                <!-- Section 7: Account Control -->
+                <div id="accountTab" class="tab-content">
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 20px; border-radius: 12px;">
+                        <h4 style="color: #ef4444; margin-bottom: 10px;">Danger Zone</h4>
+                        <p style="opacity: 0.8; font-size: 14px; margin-bottom: 20px;">This action cannot be undone.</p>
+                        <button class="action-btn danger" style="width: auto;" onclick="deleteAccount()">Sign Out & Delete Account</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+                <button class="save-btn" onclick="saveProfileChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationBox" style="position: fixed; top: 30px; right: 30px; padding: 16px 24px; border-radius: 12px; transform: translateX(400px); transition: all 0.4s ease; z-index: 9999; font-weight: 700; box-shadow: 0 8px 32px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 12px;"></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<!-- Old toggle removed, now handled by theme.js -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="theme.js"></script>
+<script>
+const socket = io("http://localhost:5000");  // <-- REQUIRED
+const API_BASE_URL = "http://localhost:5000/api";
+
+// Parse user from localStorage
+let currentUser = null;
+let currentUserObj = null;
+
+try {
+    const rawUser = localStorage.getItem("auctionUser");
+    if (rawUser) {
+        currentUserObj = JSON.parse(rawUser);
+        currentUser = currentUserObj.username;
+    } else {
+        // Force login if no session
+        window.location.replace("index.html");
+    }
+} catch (e) {
+    console.error("Error parsing user data:", e);
+    window.location.replace("index.html");
+}
+
+// Update top username
+if (currentUserObj) {
+    document.getElementById("topUsername").textContent = currentUserObj.fullName || currentUser;
+}
+
+let allProducts = [];
+let userBidHistory = [];
+
+// Initialize Dashboard
+async function initDashboard() {
+    try {
+        // Load all data
+        await Promise.all([
+            loadUserProfile(),
+            loadProducts(),
+            loadWishlist()
+        ]);
+        
+    } catch (error) {
+        console.error("Dashboard init error:", error);
+        showError();
+    }
+}
+
+    // -----------------------------------------
+// REAL-TIME UPDATES FOR USER DASHBOARD
+// -----------------------------------------
+socket.on("bidPlaced", (data) => {
+    const { productId, amount, user } = data;
+
+    // Only update stats if *this* user placed a bid
+    if (user === currentUser) {
+        console.log("Realtime update for user:", currentUser);
+
+        // Add new record to userBidHistory
+        userBidHistory.push({
+            productId,
+            productTitle: getProductTitle(productId),
+            category: getProductCategory(productId),
+            amount,
+            time: new Date().toISOString(),
+            currentBid: amount,
+            winner: null,
+            isEnded: false,
+            image: getProductImage(productId)
+        });
+
+        // Recalculate stats
+        calculateStats();
+
+        // Update activity section
+        renderActivity();
+
+        // Rebuild charts
+        createCharts();
+    }
+
+    // Also update charts if the bid affects active auctions
+    // Example: user is not the bidder but the price changed
+});
+function getProductTitle(id) {
+    const p = allProducts.find(pr => pr.id == id);
+    return p ? p.title : "Unknown Product";
+}
+
+function getProductCategory(id) {
+    const p = allProducts.find(pr => pr.id == id);
+    return p ? p.category : "Unknown Category";
+}
+
+function getProductImage(id) {
+    const p = allProducts.find(pr => pr.id == id);
+    return p ? p.image : "";
+}
+
+
+// Load user profile and bid history
+async function loadUserProfile() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/user/${currentUser}`);
+        const data = await res.json();
+        
+        const user = data.user;
+
+        if (!user) {
+            console.warn("User profile not found in database.");
+            return;
+        }
+
+        document.getElementById("fullName").textContent = user.username;
+        document.getElementById("username").textContent = user.username;
+        document.getElementById("email").textContent = user.email;
+        // Use created_at instead of joined_date
+        document.getElementById("joinedDate").textContent = user.created_at ? new Date(user.created_at).toDateString() : "N/A";
+        
+        document.getElementById("avatar").textContent = user.username.charAt(0).toUpperCase();
+
+        document.getElementById("onlineBadge").style.display = "block";
+    } catch (e) {
+        console.error("Error loading profile:", e);
+    }
+}
+
+
+// Load all products and calculate user statistics
+async function loadProducts() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/products`);
+        allProducts = await res.json();
+        
+        // Get user's bid history from all products
+        userBidHistory = [];
+        
+        for (const product of allProducts) {
+            const histRes = await fetch(`${API_BASE_URL}/product/${product.id}`);
+            const data = await histRes.json();
+            
+            // Filter bids by current user
+            const userBids = data.history.filter(bid => bid.user === currentUser);
+            
+            userBids.forEach(bid => {
+                userBidHistory.push({
+                    productId: product.id,
+                    productTitle: product.title,
+                    category: product.category,
+                    amount: bid.amount,
+                    time: bid.time,
+                    currentBid: product.current_bid,
+                    winner: product.winner,
+                    is_paid: product.is_paid,
+                    isEnded: new Date(product.end_time) < new Date(),
+                    image: product.image
+                });
+            });
+        }
+        
+        // Calculate and display statistics
+        calculateStats();
+        renderActivity();
+        createCharts();
+        
+    } catch (error) {
+        console.error("Products load error:", error);
+    }
+}
+
+// Calculate user statistics
+function calculateStats() {
+    const totalBids = userBidHistory.length;
+    
+    // Count active bids (on products not yet ended where user bid)
+    const activeBids = userBidHistory.filter(bid => !bid.isEnded).length;
+    
+    // Count wins
+    const won = userBidHistory.filter(bid => bid.winner === currentUser && bid.isEnded).length;
+    
+    // Calculate win rate
+    const endedBids = userBidHistory.filter(bid => bid.isEnded).length;
+    const winRate = endedBids > 0 ? Math.round((won / endedBids) * 100) : 0;
+    
+    // Calculate total spent (sum of winning bids that have been paid)
+    const totalSpent = userBidHistory
+        .filter(bid => bid.winner === currentUser && bid.isEnded && bid.is_paid)
+        .reduce((sum, bid) => sum + bid.amount, 0);
+    
+    // Get watchlist count
+    const watchlistCount = getWishlist().length;
+    
+    // Update UI
+    document.getElementById("statBids").textContent = totalBids;
+    document.getElementById("statActive").textContent = activeBids;
+    document.getElementById("statWins").textContent = won;
+    document.getElementById("statWinRate").textContent = winRate + "%";
+    document.getElementById("statSpent").textContent = "₹" + totalSpent.toLocaleString();
+    document.getElementById("statWatchlist").textContent = watchlistCount;
+}
+
+// Render recent activity
+function renderActivity() {
+    const list = document.getElementById("activityList");
+    list.innerHTML = "";
+
+    if (userBidHistory.length === 0) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">🔍</div>
+                <h3>No Activity Yet</h3>
+                <p>Start bidding on auctions to see your activity here!</p>
+                <button class="action-btn" style="margin-top: 20px;" onclick="window.location.href='buyer.html'">
+                    Browse Auctions
+                </button>
+            </div>
+        `;
+        return;
+    }
+
+    // Sort by time (most recent first)
+    const sortedBids = [...userBidHistory].sort((a, b) => new Date(b.time) - new Date(a.time));
+
+    sortedBids.slice(0, 15).forEach(bid => {
+        const isWinner = bid.winner === currentUser && bid.isEnded;
+        const isOutbid = !bid.isEnded && bid.amount < bid.currentBid;
+        const isActive = !bid.isEnded && bid.amount === bid.currentBid;
+        
+        let statusClass = 'status-active';
+        let statusText = '🔵 Active';
+        
+        if (isWinner) {
+            statusClass = 'status-won';
+            statusText = '🏆 Won';
+        } else if (bid.isEnded) {
+            statusClass = 'status-outbid';
+            statusText = '❌ Lost';
+        } else if (isOutbid) {
+            statusClass = 'status-outbid';
+            statusText = '⚠️ Outbid';
+        }
+        
+        const div = document.createElement("div");
+        div.className = "activity-item";
+        div.innerHTML = `
+            <div class="activity-header">
+                <span class="activity-product">${bid.productTitle}</span>
+                <span class="activity-amount">₹${bid.amount.toLocaleString()}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <span style="opacity: 0.7;">${bid.category}</span>
+                <span class="activity-status ${statusClass}">${statusText}</span>
+            </div>
+            <div class="activity-time">${new Date(bid.time).toLocaleString()}</div>
+            ${bid.isEnded && !isWinner ? `<div style="margin-top: 8px; opacity: 0.7;">Final price: ₹${bid.currentBid.toLocaleString()}</div>` : ''}
+            ${isWinner && !bid.is_paid ? `
+                <button class="action-btn" style="margin-top: 12px; background: #22c55e; border-color: #22c55e; color: white;" 
+                    onclick="event.stopPropagation(); window.location.href='payment.html?id=${bid.productId}&source=user.html'">
+                    💳 Pay Now
+                </button>
+            ` : (isWinner && bid.is_paid ? `
+                <button class="action-btn" style="margin-top: 12px; background: #10b981; border-color: #10b981; color: white;" 
+                    onclick="event.stopPropagation(); window.location.href='payment.html?id=${bid.productId}&source=user.html&invoice=true'">
+                    <i class="fa-solid fa-circle-check"></i> Paid - View Invoice
+                </button>
+            ` : '')}
+        `;
+        list.appendChild(div);
+    });
+}
+
+// Create charts
+function createCharts() {
+    createBidsChart();
+    createCategoryChart();
+    createWinLossChart();
+}
+
+function createBidsChart() {
+    const ctx = document.getElementById("bidsChart").getContext("2d");
+    
+    if (userBidHistory.length === 0) {
+        ctx.font = "16px Inter";
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.textAlign = "center";
+        ctx.fillText("No bidding data yet", ctx.canvas.width / 2, ctx.canvas.height / 2);
+        return;
+    }
+    
+    const sortedBids = [...userBidHistory].sort((a, b) => new Date(a.time) - new Date(b.time));
+    
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: sortedBids.map(b => new Date(b.time).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })),
+            datasets: [{
+                label: "Bid Amount (₹)",
+                data: sortedBids.map(b => b.amount),
+                borderColor: "#7c3aed",
+                backgroundColor: "rgba(124, 58, 237, 0.1)",
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5,
+                pointHoverRadius: 8,
+                pointBackgroundColor: "#ffd814",
+                pointBorderColor: "#7c3aed",
+                pointBorderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: "rgba(0,0,0,0.8)",
+                    padding: 12
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: "rgba(255,255,255,0.1)" },
+                    ticks: { color: "rgba(255,255,255,0.7)" }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: "rgba(255,255,255,0.7)" }
+                }
+            }
+        }
+    });
+}
+
+function createCategoryChart() {
+    const ctx = document.getElementById("categoryChart").getContext("2d");
+    
+    if (userBidHistory.length === 0) {
+        ctx.font = "16px Inter";
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.textAlign = "center";
+        ctx.fillText("No category data yet", ctx.canvas.width / 2, ctx.canvas.height / 2);
+        return;
+    }
+    
+    const categories = {};
+    userBidHistory.forEach(b => {
+        categories[b.category] = (categories[b.category] || 0) + 1;
+    });
+
+    const colors = [
+        "rgba(124, 58, 237, 0.6)",  // Purple
+        "rgba(192, 38, 211, 0.6)",  // Pink
+        "rgba(249, 115, 22, 0.6)",  // Orange
+        "rgba(255, 216, 20, 0.6)",  // Yellow
+        "rgba(16, 185, 129, 0.6)",  // Green
+        "rgba(59, 130, 246, 0.6)"   // Blue
+    ];
+    
+    const borderColors = [
+        "rgba(124, 58, 237, 0.3)",
+        "rgba(192, 38, 211, 0.3)",
+        "rgba(249, 115, 22, 0.3)",
+        "rgba(255, 216, 20, 0.3)",
+        "rgba(16, 185, 129, 0.3)",
+        "rgba(59, 130, 246, 0.3)"
+    ];
+    
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: Object.keys(categories),
+            datasets: [{
+                data: Object.values(categories),
+                backgroundColor: colors,
+                borderColor: "rgba(255, 255, 255, 0.2)", // Subtle white border for glass edge
+                borderWidth: 1,
+                hoverBackgroundColor: colors.map(c => c.replace("0.6", "0.8")), // Brighter on hover
+                hoverBorderColor: "rgba(255, 255, 255, 0.5)",
+                hoverOffset: 15 // Float effect on hover
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: false // Hidden as per user request
+                }
+            }
+        }
+    });
+
+    // Populate Text Breakdown
+    const textContainer = document.getElementById('categoryText');
+    if(textContainer) {
+        let html = '<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">';
+        Object.entries(categories).forEach(([cat, count], index) => {
+            const color = colors[index % colors.length];
+            html += `
+                <div style="display: flex; align-items: center; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border-left: 3px solid ${color};">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 13px;">${cat}</div>
+                        <div style="font-size: 12px; opacity: 0.7;">${count} bids</div>
+                    </div>
+                </div>
+            `;
+        });
+        html += '</div>';
+        textContainer.innerHTML = html;
+    }
+}
+
+function createWinLossChart() {
+    const ctx = document.getElementById("winLossChart").getContext("2d");
+    
+    const endedBids = userBidHistory.filter(bid => bid.isEnded);
+    const won = endedBids.filter(bid => bid.winner === currentUser).length;
+    const lost = endedBids.length - won;
+    
+    if (endedBids.length === 0) {
+        ctx.font = "16px Inter";
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.textAlign = "center";
+        ctx.fillText("No completed auctions yet", ctx.canvas.width / 2, ctx.canvas.height / 2);
+        return;
+    }
+    
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["Auctions Won", "Auctions Lost"],
+            datasets: [{
+                label: "Count",
+                data: [won, lost],
+                backgroundColor: ["#10b981", "#f97316"],
+                borderWidth: 0,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: "rgba(255,255,255,0.1)" },
+                    ticks: { 
+                        color: "rgba(255,255,255,0.7)", 
+                        stepSize: 1 
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: "rgba(255,255,255,0.7)" }
+                }
+            }
+        }
+    });
+
+    // Populate Text Stats
+    const textContainer = document.getElementById('winLossText');
+    if(textContainer) {
+        textContainer.innerHTML = `
+            <div style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.3); text-align: center;">
+                <div style="color: #10b981; font-size: 20px; font-weight: 800;">${won}</div>
+                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">Auctions Won</div>
+            </div>
+            <div style="background: rgba(249, 115, 22, 0.1); padding: 10px; border-radius: 8px; border: 1px solid rgba(249, 115, 22, 0.3); text-align: center;">
+                <div style="color: #f97316; font-size: 20px; font-weight: 800;">${lost}</div>
+                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">Auctions Lost</div>
+            </div>
+        `;
+    }
+}
+
+// Load wishlist
+async function loadWishlist() {
+    const wishlistIds = getWishlist();
+    const grid = document.getElementById("wishlistGrid");
+    
+    if (wishlistIds.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1/-1;">
+                <div class="empty-state-icon">❤️</div>
+                <h3>No Watchlist Items</h3>
+                <p>Add items to your watchlist to keep track of them!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    grid.innerHTML = "";
+    
+    const wishlistProducts = allProducts.filter(p => wishlistIds.includes(String(p.id)));
+    
+    wishlistProducts.forEach(product => {
+        const div = document.createElement("div");
+        div.className = "wishlist-item";
+        div.onclick = () => window.location.href = `buyer.html?product=${product.id}`;
+        div.style.cursor = "pointer";
+        
+        div.innerHTML = `
+            <img class="wishlist-img" src="${product.image}" alt="${product.title}">
+            <div class="wishlist-info">
+                <div class="wishlist-title">${product.title}</div>
+                <div class="wishlist-price">₹${product.current_bid.toLocaleString()}</div>
+                <div style="font-size: 13px; opacity: 0.7; margin-top: 4px;">
+                    ${product.total_bids} bids
+                </div>
+            </div>
+        `;
+        
+        grid.appendChild(div);
+    });
+}
+
+// Wishlist functions
+function getWishlist() {
+    return JSON.parse(localStorage.getItem("wishlist") || "[]");
+}
+
+// Mode Toggle
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+    const icon = document.getElementById("modeIcon");
+    icon.textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
+}
+
+// Action Functions
+function switchProfileTab(tabId) {
+    // Update Sidebar
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase().includes(tabId)) {
+            btn.classList.add('active');
+        }
+    });
+
+    // Update Content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.getElementById(tabId + 'Tab').classList.add('active');
+
+    // Update Title
+    const titles = {
+        'personal': 'Personal Information',
+        'contact': 'Contact & Address Details',
+        'security': 'Security Settings',
+        'payment': 'Payment Methods',
+        'preferences': 'Preferences & Notifications',
+        'seller': 'Seller Settings',
+        'account': 'Account Control'
+    };
+    document.getElementById('modalActiveTitle').textContent = titles[tabId];
+}
+
+async function editProfile() {
+    const modal = document.getElementById('editProfileModal');
+    modal.style.display = 'flex';
+    setTimeout(() => modal.classList.add('active'), 10);
+
+    // Load current data into inputs
+    try {
+        const res = await fetch(`${API_BASE_URL}/user/${currentUser}`);
+        const data = await res.json();
+        const user = data.user;
+
+        document.getElementById('editFullName').value = user.full_name || '';
+        document.getElementById('editUsername').value = user.username || '';
+        document.getElementById('editEmail').value = user.email || '';
+        document.getElementById('editPhone').value = user.phone || '';
+        document.getElementById('editBio').value = user.bio || '';
+        document.getElementById('editAddress').value = user.address || '';
+        document.getElementById('editCity').value = user.city || '';
+        document.getElementById('editState').value = user.state || '';
+        document.getElementById('editZip').value = user.zip || '';
+    } catch (e) {
+        console.error("Error loading for edit:", e);
+    }
+}
+
+function closeEditModal() {
+    const modal = document.getElementById('editProfileModal');
+    modal.classList.remove('active');
+    setTimeout(() => modal.style.display = 'none', 400);
+}
+
+async function saveProfileChanges() {
+    const payload = {
+        full_name: document.getElementById('editFullName').value,
+        email: document.getElementById('editEmail').value,
+        phone: document.getElementById('editPhone').value,
+        bio: document.getElementById('editBio').value,
+        address: document.getElementById('editAddress').value,
+        city: document.getElementById('editCity').value,
+        state: document.getElementById('editState').value,
+        zip: document.getElementById('editZip').value
+    };
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/user/${currentUser}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            showNotification("✅ Profile updated successfully!", "success");
+            closeEditModal();
+            // Refresh dashboard data
+            loadUserProfile();
+        } else {
+            showNotification("❌ " + data.message, "error");
+        }
+    } catch (e) {
+        showNotification("❌ Server error while saving", "error");
+    }
+}
+
+function updatePassword() {
+    const current = document.getElementById('currentPass').value;
+    const newP = document.getElementById('newPass').value;
+    const confirmP = document.getElementById('confirmNewPass').value;
+
+    if (!current || !newP || !confirmP) {
+        showNotification("Please fill all password fields", "warning");
+        return;
+    }
+
+    if (newP !== confirmP) {
+        showNotification("New passwords do not match", "error");
+        return;
+    }
+
+    showNotification("Password update logic would go here", "info");
+}
+
+function showNotification(msg, type = "info") {
+    const box = document.getElementById("notificationBox");
+    box.textContent = msg;
+    
+    // Design based on type
+    const colors = {
+        success: { bg: "#10b981", color: "white" },
+        error: { bg: "#ef4444", color: "white" },
+        warning: { bg: "#f59e0b", color: "white" },
+        info: { bg: "#3b82f6", color: "white" }
+    };
+
+    const style = colors[type] || colors.info;
+    box.style.backgroundColor = style.bg;
+    box.style.color = style.color;
+    box.style.transform = "translateX(0)";
+
+    setTimeout(() => {
+        box.style.transform = "translateX(400px)";
+    }, 4000);
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("auctionUser");
+        localStorage.removeItem("myBidCount");
+        window.location.href = "index.html";
+    }
+}
+
+async function deleteAccount() {
+    if (confirm("Are you SURE you want to sign out and delete your account? This will remove all your info, bids, and database entries entirely. This action cannot be undone.")) {
+        try {
+            const res = await fetch(`${API_BASE_URL}/user/${currentUser}/delete`, {
+                method: "DELETE"
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert("Account entirely removed. Redirecting to signup...");
+                localStorage.removeItem("auctionUser");
+                localStorage.removeItem("myBidCount");
+                window.location.href = "index.html?signup=true";
+            } else {
+                alert("Failed to delete account: " + data.message);
+            }
+        } catch (err) {
+            console.error("Delete account error:", err);
+            alert("An error occurred while deleting your account.");
+        }
+    }
+}
+
+function showError() {
+    document.querySelector(".container").innerHTML = `
+        <div class="glass-card">
+            <div class="empty-state">
+                <div class="empty-state-icon">⚠️</div>
+                <h2>Unable to Load Dashboard</h2>
+                <p>Please make sure the backend server is running at ${API_BASE_URL}</p>
+                <button class="action-btn" style="margin-top: 20px;" onclick="location.reload()">
+                    Retry
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// Admin Login Functions
+function showAdminLogin() {
+    document.getElementById('adminLoginModal').style.display = 'flex';
+    document.getElementById('adminUsername').value = '';
+    document.getElementById('adminPassword').value = '';
+}
+
+function closeAdminLogin() {
+    document.getElementById('adminLoginModal').style.display = 'none';
+}
+
+async function handleAdminAuth() {
+    const username = document.getElementById('adminUsername').value.trim();
+    const password = document.getElementById('adminPassword').value.trim();
+    
+    if (!username || !password) {
+        alert('Please enter both username and password');
+        return;
+    }
+    
+    try {
+        const response = await fetch('http://localhost:5000/api/auth/admin-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            localStorage.setItem('adminSession', JSON.stringify({ username, timestamp: Date.now() }));
+            window.location.href = 'role.html';
+        } else {
+            alert('Invalid admin credentials');
+        }
+    } catch (error) {
+        console.error('Admin login error:', error);
+        alert('Login failed. Please try again.');
+    }
+}
+
+// Dark Mode Toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    if (darkModeToggle) {
+        // Check current theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        darkModeToggle.checked = currentTheme === 'dark';
+        
+        // Toggle theme
+        darkModeToggle.addEventListener('change', () => {
+            const newTheme = darkModeToggle.checked ? 'dark' : 'light';
+            localStorage.setItem('theme', newTheme);
+            document.documentElement.setAttribute('data-theme', newTheme);
+        });
+    }
+});
+
+// Initialize on load
+document.addEventListener("DOMContentLoaded", initDashboard);
+</script>
+
+</body>
+</html>

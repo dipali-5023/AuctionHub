@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AuctionHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark);
+            color: white;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 32px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Grid Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Tab Content */
+        .page-tab {
+            display: none;
+        }
+
+        .page-tab.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tables */
+        .data-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px;
+            background: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #dcfce7; color: #166534; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-sm { font-size: 12px; padding: 4px 12px; }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        /* Notifications & Announcements */
+        .announcement-form {
+            max-width: 600px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+            min-height: 120px;
+        }
+
+        /* Printable area */
+        @media print {
+            .sidebar, header, .nav-menu { display: none !important; }
+            .main-content { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>AuctionHub</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('users')">
+                    <i class="fas fa-users"></i> Users Management
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('auctions')">
+                    <i class="fas fa-gavel"></i> Auction Control
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('reports')">
+                    <i class="fas fa-chart-line"></i> Sales Reports
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('announcements')">
+                    <i class="fas fa-bullhorn"></i> Announcements
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('controls')">
+                    <i class="fas fa-cogs"></i> System Controls
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('logs')">
+                    <i class="fas fa-history"></i> System Logs
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="switchTab('help-desk')">
+                    <i class="fas fa-headset"></i> Help Desk
+                </a>
+            </li>
+            <li class="nav-item" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 15px; padding-top: 15px;">
+                <a class="nav-link" onclick="goToMarketplaceAsAdmin()" style="color: var(--success); font-weight: bold;">
+                    <i class="fas fa-shopping-bag"></i> Go to Marketplace
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a class="nav-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <div>
+                <h1 id="page-title">Admin Overview</h1>
+                <p id="page-subtitle" style="color: var(--secondary)">Welcome back to the control center.</p>
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <button class="btn btn-primary" onclick="printDashboardSummary()"><i class="fas fa-print"></i> Print Summary</button>
+                <div class="admin-profile">
+                <div class="session-timer">
+                    <i class="far fa-clock"></i> <span id="sessionTimer">5:00</span>
+                </div>
+                <div style="text-align: right">
+                    <div style="font-weight: 600" id="adminName">Admin</div>
+                    <div style="font-size: 12px; color: var(--secondary)">System Administrator</div>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%">
+            </div>
+        </header>
+
+        <!-- Tab: Dashboard -->
+        <section id="dashboard-tab" class="page-tab active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e0e7ff; color: #4338ca"><i class="fas fa-users"></i></div>
+                    <div>
+                        <div style="color: var(--secondary); font-size: 14px">Total Users</div>
+                        <h2 id="totalUsers">--</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fef3c7; color: #b45309"><i class="fas fa-gavel"></i></div>
+                    <div>
+                        <div style="color: var(--secondary); font-size: 14px">Active Auctions</div>
+                        <h2 id="activeAuctions">--</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #dcfce7; color: #15803d"><i class="fas fa-dollar-sign"></i></div>
+                    <div>
+                        <div style="color: var(--secondary); font-size: 14px">Daily Revenue</div>
+                        <h2 id="dailyRevenue">₹0</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fee2e2; color: #b91c1c"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div>
+                        <div style="color: var(--secondary); font-size: 14px">Pending Approvals</div>
+                        <h2 id="pendingApprovals">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="data-card">
+                    <h3>Revenue Trend</h3>
+                    <canvas id="revenueChart" height="100"></canvas>
+                </div>
+                <div class="data-card">
+                    <h3>Sales by Category</h3>
+                    <canvas id="categoryChart" height="200"></canvas>
+                </div>
+            </div>
+
+            <div class="data-card">
+                <h3>Live Bidding Activity</h3>
+                <div class="table-container">
+                    <table id="bidsTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bidsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Users Management -->
+        <section id="users-tab" class="page-tab">
+            <div class="data-card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px">
+                    <h3>Registered Users</h3>
+                    <input type="text" placeholder="Search users..." class="btn" style="border: 1px solid #ddd; width: 300px">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Verification</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Auction Control -->
+        <section id="auctions-tab" class="page-tab">
+            <div class="data-card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px">
+                    <h3>Auction Inventory</h3>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <label for="auctionFilter" style="font-size: 14px; color: var(--secondary);">Filter:</label>
+                        <select id="auctionFilter" class="btn" style="border: 1px solid #ddd; padding: 8px 12px; cursor: pointer; min-width: 150px;" onchange="loadAuctions(this.value)">
+                            <option value="active">Active Bids</option>
+                            <option value="ended">Ended Bids</option>
+                            <option value="pending">Pending Bids</option>
+                            <option value="all" selected>All Auctions</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Seller</th>
+                                <th>Current Bid</th>
+                                <th>Status</th>
+                                <th>End Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auctionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Reports -->
+        <section id="reports-tab" class="page-tab">
+            <div class="data-card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px">
+                    <h3>Sales Reports</h3>
+                    <div style="display: flex; gap: 10px">
+                        <button class="btn btn-primary" onclick="generateReport('daily')"><i class="fas fa-print"></i> Daily Report</button>
+                        <button class="btn btn-primary" onclick="generateReport('weekly')"><i class="fas fa-file-pdf"></i> Weekly Report</button>
+                    </div>
+                </div>
+                <div id="reportContent" class="table-container">
+                    <p>Select a report type to generate a summary.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Announcements -->
+        <section id="announcements-tab" class="page-tab">
+            <div class="data-card announcement-form">
+                <h3>Post New Announcement</h3>
+                <p style="color: var(--secondary); margin-bottom: 20px">Inform all users or specific roles about system updates.</p>
+                <form id="announcementForm">
+                    <label>Target Audience</label>
+                    <select class="btn" style="width: 100%; border: 1px solid #ddd; margin-bottom: 16px" id="targetRole">
+                        <option value="all">All Users</option>
+                        <option value="seller">Sellers Only</option>
+                        <option value="buyer">Buyers Only</option>
+                    </select>
+                    <label>Message Content</label>
+                    <textarea placeholder="Type your announcement here..." id="announcementMessage"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%">Post Announcement</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tab: Logs -->
+        <section id="controls-tab" class="page-tab">
+            <div class="data-card">
+                <h3>Global System Controls</h3>
+                <p style="color: var(--secondary); margin-bottom: 20px">Perform bulk actions across the entire platform.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <button class="btn btn-primary" style="padding: 24px; background: var(--success);" onclick="autoRestartAll()">
+                        <i class="fas fa-sync"></i><br>Restart All Ended Auctions
+                    </button>
+                    <button class="btn btn-primary" style="padding: 24px; background: var(--danger);" onclick="endAllAuctions()">
+                        <i class="fas fa-stop-circle"></i><br>End All Active Auctions
+                    </button>
+                    <button class="btn btn-primary" style="padding: 24px; background: var(--info);" onclick="refreshAllData()">
+                        <i class="fas fa-redo"></i><br>Force Refresh All Data
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Logs -->
+        <section id="logs-tab" class="page-tab">
+            <div class="data-card">
+                <h3>System Activity Logs</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Admin</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Desk Section -->
+        <section id="help-desk-tab" class="page-tab">
+            <div class="header">
+                <h2>Help Desk Support</h2>
+            </div>
+
+            <div class="card">
+                <table class="data-table" style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr style="text-align:left; border-bottom:1px solid #eee;">
+                            <th style="padding:15px;">ID</th>
+                            <th style="padding:15px;">User</th>
+                            <th style="padding:15px;">Category</th>
+                            <th style="padding:15px;">Message</th>
+                            <th style="padding:15px;">Status</th>
+                            <th style="padding:15px;">Date</th>
+                            <th style="padding:15px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketsBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal" style="display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content" style="background-color: #fefefe; margin: 10% auto; padding: 20px; border: 1px solid #888; width: 500px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0;">Edit Product</h2>
+                <span onclick="closeEditModal()" style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Title</label>
+                    <input type="text" id="editTitle" class="btn" style="width: 100%; border: 1px solid #ddd; padding: 10px;" required>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Category</label>
+                    <select id="editCategory" class="btn" style="width: 100%; border: 1px solid #ddd; padding: 10px;" required>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Collectibles">Collectibles</option>
+                        <option value="Home">Home</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Current Price / Start Bid</label>
+                    <input type="number" id="editPrice" class="btn" style="width: 100%; border: 1px solid #ddd; padding: 10px;" required>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Image URL</label>
+                    <input type="text" id="editImage" class="btn" style="width: 100%; border: 1px solid #ddd; padding: 10px;">
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn" onclick="closeEditModal()" style="background: #e2e8f0;">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
